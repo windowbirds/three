@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title></title>
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "./three.js/build/three.module.js",
+		            "three/addons/": "./three.js/examples/jsm/"
+				}
+			}
+		</script>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				transform: rotate();
+			}
+		</style>
+	</head>
+	<body>
+		<div id="content">
+
+		</div>
+		<script type="module">
+			import * as THREE from 'three';
+			import {
+				OrbitControls
+			} from 'three/addons/controls/OrbitControls.js';
+			const scene = new THREE.Scene();
+			const geometry = new THREE.SphereGeometry(1);
+			for (let i = 0; i < 4000; i++) {
+				const material = new THREE.MeshBasicMaterial({
+					color: '#aaffff',
+				});
+				if (100<i && i<1900) {
+					const mesh = new THREE.Mesh(geometry, material);
+					let u = i / 2000 * Math.PI
+					let v = i * 0.5
+					let x = Math.sin(u) * (15 * Math.sin(v) - 4 * Math.sin(3 * v))
+					let y = Math.sin(u) * (14 * Math. cos(v) - 5 * Math.cos(v * 2) - 2 * Math.cos(v * 3))
+					let z = 8 * Math.cos(u)
+					mesh.position.set(x * 7, y * 7, z * 7);
+					scene.add(mesh)
+				}else{
+					// const mesh = new THREE.Mesh(geometry, material);
+					// let u = i / 2000 * Math.PI
+					// let v = i
+					// let x = Math.sin(u) * (15 * Math.sin(v) - 4 * Math.sin(3 * v))
+					// let y = Math.sin(u) * (14 * Math. cos(v) - 5 * Math.cos(v * 2) - 2 * Math.cos(v * 3))
+					// let z = 8 * Math.cos(u)
+					// mesh.position.set(x * 7, y * 7, z * 7);
+					// scene.add(mesh)
+				}
+			}
+			for (let i = 0; i < 1000; i++) {
+				const material = new THREE.MeshBasicMaterial({
+					color: '#ff1518',
+				});
+				if (true) {
+					const mesh = new THREE.Mesh(geometry, material);
+					let u = i / 1000 * Math.PI
+					let v = i * 1.5
+					let x = Math.sin(u) * (15 * Math.sin(v) - 4 * Math.sin(3 * v))
+					let y = Math.sin(u) * (14 * Math.cos(v) - 5 * Math.cos(v * 2) - 2 * Math.cos(v * 3))
+					let z = 8 * Math.cos(u)
+					mesh.position.set(x * 1.5, y * 1.5, z * 1.5);
+					scene.add(mesh)
+				}
+			}
+
+			const width = window.innerWidth;
+			const height = window.innerHeight;
+			const camera = new THREE.PerspectiveCamera(30, width / height, 1, 3000);
+			camera.position.set(0, 100, 600);
+			camera.lookAt(0, 0, 0);
+			const renderer = new THREE.WebGLRenderer();
+			renderer.setSize(width, height);
+			renderer.render(scene, camera);
+			document.getElementById('content').appendChild(renderer.domElement);
+			const controls = new OrbitControls(camera, renderer.domElement);
+			controls.addEventListener('change', function() {
+				renderer.render(scene, camera);
+			});
+
+			function Color() {
+				this.r = Math.floor(Math.random() * 255);
+				this.g = Math.floor(Math.random() * 255);
+				this.b = Math.floor(Math.random() * 255);
+				this.color = 'rgba(' + this.r + ',' + this.g + ',' + this.b + ',0.8)';
+			}
+		</script>
+	</body>
+</html>
